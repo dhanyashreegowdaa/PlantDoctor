@@ -281,9 +281,9 @@ elif page == "🔬 Plant Disease Detection":
                             )
                             if overlay is not None:
                                 gc1, gc2, gc3 = st.columns(3)
-                                gc1.image(original, caption="Original Input", use_container_width=True)
-                                gc2.image(heatmap, caption="Activation Heatmap", use_container_width=True)
-                                gc3.image(overlay, caption="Grad-CAM Overlay", use_container_width=True)
+                                gc1.image(original, caption="Original Input", width="stretch")
+                                gc2.image(heatmap, caption="Activation Heatmap", width="stretch")
+                                gc3.image(overlay, caption="Grad-CAM Overlay", width="stretch")
                             else:
                                 st.info("Grad-CAM visualization unavailable for this input.")
                     except Exception as e:
@@ -379,13 +379,13 @@ elif page == "📊 Model Comparison":
             'MobileNetV2 (Transfer Learning)': formatted_mob
         })
 
-        st.dataframe(df_comp, use_container_width=True, hide_index=True)
+        st.dataframe(df_comp, width="stretch", hide_index=True)
 
         st.markdown("---")
         st.markdown("### 📈 Graphical Comparison Chart")
         comp_img = config.RESULTS_DIR / 'comparison' / 'model_comparison.png'
         if comp_img.exists():
-            st.image(str(comp_img), caption="Comparative Bar Chart across Evaluation Metrics", use_container_width=True)
+            st.image(str(comp_img), caption="Comparative Bar Chart across Evaluation Metrics", width="stretch")
 
         st.markdown("### 📝 Key Analysis Findings")
         for note in comp_data.get('analysis', []):
@@ -404,7 +404,7 @@ elif page == "🖼️ Visual Analysis":
     st.markdown("### 📊 1. Dataset Class Distribution")
     dist_img = config.RESULTS_DIR / 'plots' / 'dataset_class_distribution.png'
     if dist_img.exists():
-        st.image(str(dist_img), caption="Class Balance across 10 Tomato Leaf Categories", use_container_width=True)
+        st.image(str(dist_img), caption="Class Balance across 10 Tomato Leaf Categories", width="stretch")
 
     st.markdown("---")
     st.markdown("### 📉 2. Training & Validation Loss/Accuracy Curves")
@@ -413,14 +413,14 @@ elif page == "🖼️ Visual Analysis":
         st.markdown("#### Custom CNN History")
         cnn_acc = config.RESULTS_DIR / 'plots' / 'cnn_accuracy.png'
         cnn_loss = config.RESULTS_DIR / 'plots' / 'cnn_loss.png'
-        if cnn_acc.exists(): st.image(str(cnn_acc), use_container_width=True)
-        if cnn_loss.exists(): st.image(str(cnn_loss), use_container_width=True)
+        if cnn_acc.exists(): st.image(str(cnn_acc), width="stretch")
+        if cnn_loss.exists(): st.image(str(cnn_loss), width="stretch")
     with c2:
         st.markdown("#### MobileNetV2 History")
         mob_acc = config.RESULTS_DIR / 'plots' / 'mobilenet_accuracy.png'
         mob_loss = config.RESULTS_DIR / 'plots' / 'mobilenet_loss.png'
-        if mob_acc.exists(): st.image(str(mob_acc), use_container_width=True)
-        if mob_loss.exists(): st.image(str(mob_loss), use_container_width=True)
+        if mob_acc.exists(): st.image(str(mob_acc), width="stretch")
+        if mob_loss.exists(): st.image(str(mob_loss), width="stretch")
 
     st.markdown("---")
     st.markdown("### 🧩 3. Empirical Confusion Matrices")
@@ -428,11 +428,11 @@ elif page == "🖼️ Visual Analysis":
     with cm1:
         st.markdown("#### Custom CNN Confusion Matrix")
         cnn_cm = config.RESULTS_DIR / 'confusion_matrices' / 'cnn_confusion_matrix.png'
-        if cnn_cm.exists(): st.image(str(cnn_cm), use_container_width=True)
+        if cnn_cm.exists(): st.image(str(cnn_cm), width="stretch")
     with cm2:
         st.markdown("#### MobileNetV2 Confusion Matrix")
         mob_cm = config.RESULTS_DIR / 'confusion_matrices' / 'mobilenet_confusion_matrix.png'
-        if mob_cm.exists(): st.image(str(mob_cm), use_container_width=True)
+        if mob_cm.exists(): st.image(str(mob_cm), width="stretch")
 
 
 # ============================================================
@@ -468,9 +468,9 @@ elif page == "🔍 Explainable AI (Grad-CAM)":
                 if overlay is not None:
                     st.markdown(f"### Predicted Class: **{pred_class.replace('Tomato___', '').replace('_', ' ')}**")
                     g1, g2, g3 = st.columns(3)
-                    g1.image(orig, caption="1. Input Leaf Image", use_container_width=True)
-                    g2.image(heatmap, caption="2. Conv Heatmap (Jet Colormap)", use_container_width=True)
-                    g3.image(overlay, caption="3. Blended Grad-CAM Overlay", use_container_width=True)
+                    g1.image(orig, caption="1. Input Leaf Image", width="stretch")
+                    g2.image(heatmap, caption="2. Conv Heatmap (Jet Colormap)", width="stretch")
+                    g3.image(overlay, caption="3. Blended Grad-CAM Overlay", width="stretch")
 
                     st.success("The highlighted red/warm regions indicate where the model focused to classify the disease pattern.")
                 else:
@@ -509,7 +509,7 @@ elif page == "📁 Dataset Information":
             })
 
         df_classes = pd.DataFrame(class_rows)
-        st.dataframe(df_classes, use_container_width=True, hide_index=True)
+        st.dataframe(df_classes, width="stretch", hide_index=True)
 
         st.markdown("### 🛠️ Data Integrity & Quality Checks")
         qc = ds_summary.get('quality_checks', {})
